@@ -78,7 +78,7 @@ def store_score(
         """,
         (job_id, candidate_id, float(ats_score), decision, reasons)
     )
-    conn.execute()
+    conn.commit()
     row_id = cur.lastrowid
     conn.close()
     return {"status": "ok", "id": row_id}
