@@ -24,6 +24,16 @@ def _db():
     conn.commit()
     return conn
 
+@mcp.tool()
+def parse_jd(job_description: str
+) -> Dict[str, Any]:
+    """Parse job description and return structured data"""
+    text = job_description.lower()
+    role = "backend engineer"  if "backend" in text else "unknown"
+    return {
+        "role": role,
+        "text_excerpt": job_description.strip()[:300],
+    }
 
 @mcp.tool()
 def parse_resume(resume_text: str) -> Dict[str, Any]:
